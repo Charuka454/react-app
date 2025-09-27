@@ -1,76 +1,50 @@
+// components/Navbar.jsx
 import React, { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { FaSun, FaMoon, FaBars, FaTimes, FaSearch } from "react-icons/fa";
 import "./Navbar.css";
 
 const Navbar = ({ theme, toggleTheme }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchActive, setSearchActive] = useState(false);
-  const [searchValue, setSearchValue] = useState("");
-  const searchRef = useRef(null);
+  const [query, setQuery] = useState("");
+  const searchRef = useRef();
 
   useEffect(() => {
-    if (searchActive && searchRef.current) {
-      searchRef.current.focus();
-    }
+    if (searchActive && searchRef.current) searchRef.current.focus();
   }, [searchActive]);
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    console.log("🔍 Searching:", searchValue);
-    setSearchActive(false);
-    setSearchValue("");
-  };
 
   return (
     <nav className="navbar">
       <div className="nav-container">
-        {/* Logo */}
-        <a href="/" className="logo">Kandu Pinnawala</a>
+        <Link to="/" className="logo">💻 CompShop</Link>
 
-        {/* Menu Icon for Mobile */}
         <div className="menu-icon" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <FaTimes /> : <FaBars />}
         </div>
 
-        {/* Desktop Nav Links */}
         <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/contact">Contact</a></li>
-
-          {/* Search inside mobile menu */}
-          <form onSubmit={handleSearch} className="mobile-search">
-            <input
-              type="text"
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Search..."
-            />
-            <button type="submit"><FaSearch /></button>
-          </form>
+          <li><Link to="/" onClick={() => setMenuOpen(false)}>Home</Link></li>
+          <li><Link to="/products" onClick={() => setMenuOpen(false)}>Products</Link></li>
+          <li><Link to="/about" onClick={() => setMenuOpen(false)}>About</Link></li>
+          <li><Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link></li>
         </ul>
 
-        {/* Right Side Icons (Desktop Search + Theme Toggle) */}
         <div className="nav-actions">
-          {/* Expanding Search */}
           <div className={`search ${searchActive ? "active" : ""}`}>
-            <form onSubmit={handleSearch}>
-              <input
-                ref={searchRef}
-                type="text"
-                placeholder="Search..."
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-              />
-            </form>
-            <span className="icon" onClick={() => setSearchActive(!searchActive)}>
+            <input
+              ref={searchRef}
+              type="text"
+              placeholder="Search..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <span onClick={() => setSearchActive(!searchActive)}>
               {searchActive ? <FaTimes /> : <FaSearch />}
             </span>
           </div>
 
-          {/* Theme Toggle */}
-          <span className="icon" onClick={toggleTheme}>
+          <span onClick={toggleTheme}>
             {theme === "light" ? <FaMoon /> : <FaSun />}
           </span>
         </div>

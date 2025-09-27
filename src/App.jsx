@@ -1,26 +1,28 @@
+// App.jsx
 import React, { useState, useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import Products from "./pages/Products";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 
 function App() {
   const [theme, setTheme] = useState("light");
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  };
-
-  useEffect(() => {
-    document.body.setAttribute("data-theme", theme);
-  }, [theme]);
+  useEffect(()=>{ document.body.setAttribute("data-theme",theme) },[theme]);
 
   return (
-    <>
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-      <main>
-        <h1>Hello Modern Navbar 🌐</h1>
-        <p>Resize your screen, try dark mode, search, and mobile menu!</p>
-      </main>
-    </>
+    <Router>
+      <Navbar theme={theme} toggleTheme={() => setTheme(theme==="light"?"dark":"light")} />
+      <Routes>
+        <Route path="/" element={<Home/>} />
+        <Route path="/products" element={<Products/>} />
+        <Route path="/about" element={<About/>} />
+        <Route path="/contact" element={<Contact/>} />
+      </Routes>
+      <Footer />
+    </Router>
   );
 }
-
 export default App;
